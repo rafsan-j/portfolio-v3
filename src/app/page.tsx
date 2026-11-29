@@ -1,6 +1,6 @@
 import React from 'react';
-import { MonographExperience } from '@/components/home/MonographExperience';
+import { ScratchExperience } from '@/components/home/ScratchExperience';
 
 export default function HomePage() {
-  return <MonographExperience />;
+  return <ScratchExperience />;
 }
