@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, DM_Mono, Manrope } from 'next/font/google';
+import { Anton, Cormorant_Garamond, DM_Mono, Manrope } from 'next/font/google';
 import './globals.css';
 import { PROFILE } from '@/content/profile';
 import { FLAGSHIP_PROJECTS } from '@/content/projects';
@@ -29,6 +29,13 @@ const dmMono = DM_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-dm-mono',
+  display: 'swap',
+});
+
+const anton = Anton({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-anton',
   display: 'swap',
 });
 
@@ -84,7 +91,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${cormorantGaramond.variable} ${manrope.variable} ${dmMono.variable}`}
+      className={`${cormorantGaramond.variable} ${manrope.variable} ${dmMono.variable} ${anton.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
