@@ -1,6 +1,6 @@
 import React from 'react';
-import { ScratchExperience } from '@/components/home/ScratchExperience';
+import { PremiumExperience } from '@/components/home/PremiumExperience';
 
 export default function HomePage() {
-  return <ScratchExperience />;
+  return <PremiumExperience />;
 }

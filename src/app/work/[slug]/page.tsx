@@ -38,6 +38,8 @@ const STATUS_LABELS: Record<string, string> = {
   active: 'Active Development',
   shipped: 'Shipped',
   hackathon: 'Hackathon Build',
+  planned: 'Planned — not built yet',
+  concept: 'Concept',
 };
 
 const PROJECT_PLATES: Record<
@@ -49,25 +51,30 @@ const PROJECT_PLATES: Record<
     alt: 'OttoBudget offline-first native Android finance engine plate',
     caption: 'Plate 01 — OttoBudget · Offline-first Android Finance Engine',
   },
-  ujaan: {
+  collate: {
     src: '/media/plate-ujaan.jpg',
-    alt: 'Ujaan Haor Basin flood-risk combine-harvester dispatch plate',
-    caption: 'Plate 02 — Ujaan · Haor Basin Flood Dispatch Optimization',
+    alt: 'Collate medical-report OCR plate (placeholder — real app screenshot to follow)',
+    caption: 'Plate 02 — Collate · Medical-Report OCR (placeholder plate)',
   },
-  'mess-manager': {
+  agribase: {
     src: '/media/plate-mess-manager.jpg',
-    alt: 'Mess Manager integer-paisa hostel accounting plate',
-    caption: 'Plate 03 — Mess Manager · Integer-Paisa Hostel Accounting',
+    alt: 'AgriBase precision agriculture plate (placeholder — real dashboard to follow)',
+    caption: 'Plate 03 — AgriBase · Precision Agriculture (placeholder plate)',
+  },
+  clearriver: {
+    src: '/media/plate-ujaan.jpg',
+    alt: 'Project ClearRiver biochar water filter plate (placeholder — real hardware photos to follow)',
+    caption: 'Plate 04 — ClearRiver · Biochar Water Filter (placeholder plate)',
   },
   vellum: {
     src: '/media/plate-vellum.jpg',
     alt: 'Vellum programmatic Remotion lyric cinema plate',
-    caption: 'Plate 04 — Vellum · Programmatic Remotion Cinema Pipeline',
+    caption: 'Plate 05 — Vellum · Programmatic Remotion Cinema Pipeline',
   },
   'living-sylhet-studio': {
     src: '/media/hero-sylhet-studio.jpg',
     alt: 'Living Sylhet 3D Studio rainy desk nocturnal plate',
-    caption: 'Plate 05 — Living Sylhet 3D Studio · Procedural Three.js Workspace',
+    caption: 'Plate 06 — Living Sylhet 3D Studio · Procedural Three.js Workspace',
   },
 };
 

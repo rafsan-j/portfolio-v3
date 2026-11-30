@@ -1,6 +1,6 @@
-export type ProjectCategory = 'android' | 'ai-systems' | 'pipeline' | 'graphics';
+export type ProjectCategory = 'android' | 'ai-systems' | 'pipeline' | 'graphics' | 'research' | 'hardware' | 'web' | 'creative';
 
-export type ProjectStatus = 'active' | 'shipped' | 'hackathon';
+export type ProjectStatus = 'active' | 'shipped' | 'hackathon' | 'planned' | 'concept';
 
 export interface ProjectSpec {
   label: string;

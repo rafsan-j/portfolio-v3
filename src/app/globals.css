@@ -6,12 +6,12 @@
   color-scheme: dark;
 
   /* Surfaces & Canvas (Sylhet Monograph Nocturnal Slate Default) */
-  --bg-canvas: #0E100F;
-  --bg-canvas-translucent: rgba(14, 16, 15, 0.78);
-  --bg-surface: #151817;
-  --bg-surface-translucent: rgba(21, 24, 23, 0.88);
-  --bg-track: #1F2321;
-  --bg-scrim: rgba(14, 16, 15, 0.76);
+  --bg-canvas: #050608;
+  --bg-canvas-translucent: rgba(5, 6, 8, 0.78);
+  --bg-surface: #0E0F12;
+  --bg-surface-translucent: rgba(14, 15, 18, 0.88);
+  --bg-track: #1A1C20;
+  --bg-scrim: rgba(5, 6, 8, 0.76);
 
   /* Ink Hierarchy (Warm Vellum & Muted Stone) */
   --ink-primary: #EDE7DA;
@@ -24,9 +24,9 @@
   --border-interactive: #58605C;
 
   /* Tungsten Lamp Accent */
-  --accent: #D99B52;
-  --accent-hover: #E6AE68;
-  --accent-tint: rgba(217, 155, 82, 0.14);
+  --accent: #E6C48F;
+  --accent-hover: #F0D3A5;
+  --accent-tint: rgba(230, 196, 143, 0.14);
 
   /* 64-District Bangladesh Map Tokens */
   --map-land: #151817;
@@ -35,7 +35,7 @@
   --map-stroke: #2B302E;
 
   /* Anchor District Accent Tokens */
-  --anchor-sylhet: #D99B52;
+  --anchor-sylhet: #E6C48F;
   --anchor-dinajpur: #C8845C;
   --anchor-rajshahi: #7E9AA6;
 

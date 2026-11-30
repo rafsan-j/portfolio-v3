@@ -1,5 +1,15 @@
 import type { Project, SupportingProject } from './types';
 
+// PREMIUM REBUILD — full content restored, 2026-11-30
+// Flagships verified by Rafsan Sir: OttoBudget + Collate confirmed.
+// Ujaan = preliminary submission only, NOT a flagship.
+// Mess Manager = planned only, NOT built yet.
+// Other flagships below are from the Gemini bio he sent (unverified in
+// detail) — structure is full, wording is placeholder until he checks it.
+// Plates for Collate / AgriBase / ClearRiver are PLACEHOLDER plates
+// (existing images reused) — swap in real photos at public/media/
+// via src/content/asset-map.ts, no rebuild of the layout needed.
+
 export const FLAGSHIP_PROJECTS: Project[] = [
   {
     slug: 'ottobudget',
@@ -42,92 +52,108 @@ export const FLAGSHIP_PROJECTS: Project[] = [
     links: {},
   },
   {
-    slug: 'ujaan',
+    slug: 'collate',
     index: '02',
-    title: 'Ujaan (উজান)',
+    title: 'Collate',
+    subtitle: 'formerly MedSummaryAI',
     tagline:
-      'Flood-risk combine-harvester dispatch and storm scheduling platform for Bangladesh’s Haor Basin.',
+      'Native Android OCR app that turns photographed medical reports and prescriptions into structured, exportable clinical summaries.',
     summary:
-      'Three-module civic optimization system fusing Sentinel-1 SAR, FFWC river gauges, Open-Meteo, Bangla/Banglish intake, and an OR-Tools CP-SAT scheduler.',
-    year: '2026',
-    role: 'Systems & Optimization Engineer',
-    context: 'AI Builders Hackathon 2026 — SUST CSE Team',
-    team: [
-      'Rafsan Jani',
-      'Abdullah Al Araf',
-      'Ahnaf Sadiq',
-      'Shafkat Ahsan',
-    ],
-    category: 'ai-systems',
-    status: 'hackathon',
-    featured: true,
-    problem:
-      'Pre-monsoon flash floods in Bangladesh’s Haor Basin can submerge standing Boro rice crops within days, yet combine-harvester dispatch still relies on fragmented phone calls, unverified ground reports, and ad-hoc routing across patchy rural connectivity.',
-    architecture:
-      'Structured as three coordinated software modules: (1) a flood urgency scorer combining Sentinel-1 SAR satellite imagery, FFWC river gauge readings, Open-Meteo weather forecasts, and a 6-hour TTL field override; (2) an offline-first Android PWA and missed-call intake pipeline backed by a Pydantic-gated Bangla and Banglish LLM parser; and (3) a Google OR-Tools CP-SAT integer-linear scheduler that assigns harvesters across plots by urgency and travel constraints.',
-    craftHighlights: [
-      'Fuses Sentinel-1 SAR radar, FFWC hydrological gauges, Open-Meteo forecasts, and 6-hour TTL ground overrides into a unified urgency score.',
-      'Supports low-connectivity farmers through an offline-first Android PWA paired with missed-call intake.',
-      'Validates noisy Bangla and Banglish LLM extractions through strict Pydantic schemas before jobs reach the solver.',
-      'Produces deterministic dispatch assignments with Google OR-Tools CP-SAT integer-linear optimization.',
-    ],
-    stack: [
-      'Python',
-      'OR-Tools CP-SAT',
-      'Pydantic',
-      'Sentinel-1 SAR',
-      'FFWC River Gauges',
-      'Open-Meteo',
-      'Offline-First Android PWA',
-    ],
-    specs: [
-      { label: 'Modules', value: 'Scorer · Intake · CP-SAT' },
-      { label: 'Override TTL', value: '6 hours' },
-      { label: 'Solver', value: 'OR-Tools CP-SAT' },
-      { label: 'Context', value: 'AI Builders Hackathon 2026' },
-    ],
-    links: {},
-  },
-  {
-    slug: 'mess-manager',
-    index: '03',
-    title: 'Mess Manager',
-    tagline:
-      'Period-scoped shared-living financial and meal accounting Android app built for exact BDT (৳) reconciliation.',
-    summary:
-      'Kotlin and Jetpack Compose hostel accounting engine running a 7-term balance formula in integer paisa with Hamilton / Largest-Remainder allocation.',
+      'Kotlin and Jetpack Compose app that captures medical reports via camera, extracts structured clinical data through OCR, and auto-exports formatted DOCX and PDF summaries.',
     year: 'Ongoing',
     role: 'Creator & Android Engineer',
     category: 'android',
     status: 'active',
     featured: true,
     problem:
-      'Student hostels and shared messes in Bangladesh settle monthly meals, utilities, and deposits in BDT, where floating-point division introduces penny-level rounding drift that causes ledgers to fail reconciliation and erodes roommate trust.',
+      'Paper medical reports and handwritten prescriptions are hard to search, share, and reuse. Patients and families keep folders of photos and paper, and a doctor or pharmacist has to re-read everything from scratch at every visit.',
     architecture:
-      'Implemented natively in Kotlin and Jetpack Compose around period-scoped ledgers. Every monetary figure is stored and computed strictly in integer paisa (1 BDT = 100 paisa) across a 7-term balance formula. Indivisible meal-rate remainders are allocated deterministically via the Hamilton (Largest-Remainder) method so total credits and debits reconcile to the exact paisa.',
+      'Built natively in Kotlin with Jetpack Compose. Camera capture feeds an OCR pipeline that extracts structured clinical fields — patient, date, tests, values, prescriptions — into a local Room-backed record, then renders formatted DOCX and PDF summaries for sharing and printing. All parsing stays on-device first; exports are generated locally.',
     craftHighlights: [
-      'Zero-drift integer-paisa accounting using the Hamilton / Largest-Remainder method across a 7-term balance formula.',
-      'Concentric icon-only floating capsule bottom dock tuned for single-hand thumb reach.',
-      'True linear 7-day charts for meal and expense trends without artificial baseline clamping.',
-      'Anchored spotlight onboarding tour guiding first-time mess managers through period setup.',
+      'Camera-first capture tuned for crumpled paper, low light, and handwritten prescriptions.',
+      'Structured extraction — not just raw OCR text — so summaries are actually usable.',
+      'One-tap DOCX and PDF export, formatted for a clinic, not a raw dump.',
+      'Local-first records: medical data stays on the phone until the user chooses to share it.',
     ],
-    stack: [
-      'Kotlin',
-      'Jetpack Compose',
-      'Integer-Paisa Engine',
-      'Hamilton Method',
-    ],
+    stack: ['Kotlin', 'Jetpack Compose', 'OCR', 'Room SQLite', 'DOCX / PDF Export'],
     specs: [
-      { label: 'Precision', value: '1 BDT = 100 paisa (int)' },
-      { label: 'Allocation', value: 'Hamilton Largest-Remainder' },
-      { label: 'Formula', value: '7-term period balance' },
-      { label: 'Navigation', value: 'Concentric icon-only dock' },
+      { label: 'Input', value: 'Camera · paper reports' },
+      { label: 'Extraction', value: 'OCR → structured fields' },
+      { label: 'Export', value: 'DOCX · PDF' },
+      { label: 'Storage', value: 'Local-first' },
+    ],
+    links: {},
+  },
+  {
+    slug: 'agribase',
+    index: '03',
+    title: 'AgriBase',
+    subtitle: 'Precision Agriculture Ecosystem',
+    tagline:
+      'Hybrid data platform turning static government agricultural records into predictive intelligence for Bangladesh.',
+    summary:
+      'Python/Flask and SQLite platform that extracted and normalized 50,000+ records from 736 tables across seven years (2017–2024) of unstructured government PDFs, with a Bangla-language web interface and Bayesian Regression forecasting.',
+    year: '2026',
+    role: 'Creator & Data Engineer',
+    context: 'Bronze Medalist — Innovation World Cup Bangladesh 2026 (National Round)',
+    category: 'ai-systems',
+    status: 'shipped',
+    featured: true,
+    problem:
+      'Bangladesh agricultural planning runs on static government records locked in unstructured PDFs. Farmers and planners cannot see yield or profitability trends, so decisions are made on last season’s memory instead of evidence.',
+    architecture:
+      'Extracted and normalized 50,000+ records from 736 tables across seven years of government PDFs into SQLite. A Flask backend serves a Bangla-language web interface, with Bayesian Regression for localized yield and profitability forecasting, financial risk modeling, and Closed-Loop Farming sustainability protocols.',
+    craftHighlights: [
+      '50,000+ records normalized from 736 unstructured PDF tables (2017–2024).',
+      'Bayesian Regression for localized yield and profitability forecasting.',
+      'Bangla-language interface built for the people who actually farm.',
+      'Closed-Loop Farming protocols — projected 1.5x yield increase, less post-harvest waste.',
+    ],
+    stack: ['Python', 'Flask', 'SQLite', 'Bayesian Regression', 'Bangla UI'],
+    specs: [
+      { label: 'Records', value: '50,000+ · 736 tables' },
+      { label: 'Span', value: '2017–2024' },
+      { label: 'Forecast', value: 'Bayesian Regression' },
+      { label: 'Award', value: 'Bronze · IWC Bangladesh 2026' },
+    ],
+    links: {},
+  },
+  {
+    slug: 'clearriver',
+    index: '04',
+    title: 'Project ClearRiver',
+    subtitle: 'Biochar water filter + optical clarity analyzer',
+    tagline:
+      'End-to-end environmental engineering: a carbonized rice-husk biochar water filter paired with an Arduino optical clarity analyzer.',
+    summary:
+      'Arduino Uno project pairing a carbonized Dinajpur rice-husk biochar water filter with an RGB/LDR optical clarity analyzer, supported by an interactive 3D presentation site and a formal academic research paper.',
+    year: 'Ongoing',
+    role: 'Creator & Hardware Engineer',
+    category: 'hardware',
+    status: 'active',
+    featured: true,
+    problem:
+      'Clean water in rural Bangladesh is hard to verify. A filter can look like it works while the water it produces is still unsafe, and there is no cheap, local way to measure clarity on the spot.',
+    architecture:
+      'A carbonized Dinajpur rice-husk biochar filter does the purification. An Arduino Uno with RGB and LDR sensors measures optical clarity of the filtered water in real time. Results are presented on an interactive Next.js / Three.js site, with a formal academic research paper documenting the method and results.',
+    craftHighlights: [
+      'Biochar made from local Dinajpur rice husk — waste turned into a filter.',
+      'Arduino optical clarity analyzer: RGB + LDR sensors, real-time readings.',
+      'Interactive 3D presentation site, not a static poster.',
+      'Formal academic research paper alongside the hardware.',
+    ],
+    stack: ['Arduino Uno', 'RGB / LDR Sensors', 'Biochar Filter', 'Next.js', 'Three.js'],
+    specs: [
+      { label: 'Filter', value: 'Rice-husk biochar' },
+      { label: 'Sensor', value: 'RGB · LDR optical clarity' },
+      { label: 'Board', value: 'Arduino Uno' },
+      { label: 'Output', value: '3D site + research paper' },
     ],
     links: {},
   },
   {
     slug: 'vellum',
-    index: '04',
+    index: '05',
     title: 'Vellum',
     subtitle: 'Words, given voice',
     tagline:
@@ -168,7 +194,7 @@ export const FLAGSHIP_PROJECTS: Project[] = [
   },
   {
     slug: 'living-sylhet-studio',
-    index: '05',
+    index: '06',
     title: 'Living Sylhet 3D Studio',
     tagline:
       'Procedural PBR Three.js workspace recreating a rainy Sylhet desk with custom shaders, interactive hardware, and a canvas arcade.',
@@ -218,6 +244,81 @@ export const SUPPORTING_PROJECTS: SupportingProject[] = [
     summary:
       'Built natively in Kotlin and Jetpack Compose with local Room persistence and Jetpack Glance widgets for quick-glance daily study tracking.',
     stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Jetpack Glance'],
+  },
+  {
+    slug: 'ujaan',
+    title: 'Ujaan (উজান)',
+    tagline:
+      'Preliminary submission only — flood-risk harvester dispatch, NOT a flagship.',
+    summary:
+      'Flood-risk combine-harvester dispatch concept for the Haor Basin. Kept here as an archive entry, not a flagship case study.',
+    stack: ['Python', 'OR-Tools CP-SAT', 'Sentinel-1 SAR', 'Offline-First PWA'],
+  },
+  {
+    slug: 'mess-manager',
+    title: 'Mess Manager',
+    tagline: 'Planned only — not built yet. Shared-living accounting, integer paisa.',
+    summary:
+      'Planned native Android hostel accounting engine in integer paisa with Hamilton / Largest-Remainder allocation. Design only — no shipped product yet.',
+    stack: ['Kotlin', 'Jetpack Compose', 'Integer-Paisa Engine'],
+  },
+  {
+    slug: 'navshift',
+    title: 'NavShift',
+    tagline:
+      'Android utility that monitors and restores accessibility services after power-saving toggles.',
+    summary:
+      'Lightweight Kotlin utility with home-screen widgets, built on Android Accessibility Services.',
+    stack: ['Kotlin', 'Android Accessibility Services'],
+  },
+  {
+    slug: 's-track',
+    title: 's_track',
+    tagline: 'Personal Learning Management System for university coursework.',
+    summary:
+      'Next.js / React / Supabase LMS organizing coursework, curated study playlists, roadmaps, and technical notes.',
+    stack: ['Next.js', 'React', 'Supabase'],
+  },
+  {
+    slug: 'dcmd-ptr',
+    title: 'DCMD & PTR Water Purification',
+    tagline:
+      'Sustainable water purification: Direct Contact Membrane Distillation + Parabolic Trough solar reflectors.',
+    summary:
+      'Stockholm Junior Water Prize 2024 concept. Mathematical model: 5 litres of safe drinking water per person per day, using renewable thermal inputs.',
+    stack: ['DCMD', 'Parabolic Trough Reflectors', 'Mathematical Modeling'],
+  },
+  {
+    slug: 'dissecting-muons',
+    title: 'Dissecting Muons',
+    tagline: 'CERN Beamline for Schools (BL4S) experimental proposal.',
+    summary:
+      'Authored an experimental particle physics research proposal for CERN’s international Beamline for Schools competition.',
+    stack: ['Particle Physics', 'Experimental Design'],
+  },
+  {
+    slug: 'haytham-x-one',
+    title: 'HAYTHAM X ONE',
+    tagline: 'AI-driven renewable energy nexus — solar + hydrogen coordination.',
+    summary:
+      'Theoretical systems-engineering framework. 1st Prize, RCC Creativity Exhibition (2022); published in Shahi Voice.',
+    stack: ['Systems Engineering', 'Solar', 'Hydrogen'],
+  },
+  {
+    slug: 'eco-alchemy',
+    title: 'Eco-Alchemy',
+    tagline: 'Sustainability and waste-to-energy engineering concept.',
+    summary:
+      'Environmentally safe resource recovery concept. 1st Prize, RCC Creativity Exhibition (2024).',
+    stack: ['Sustainability', 'Waste-to-Energy'],
+  },
+  {
+    slug: 'clinical-prescription',
+    title: 'Clinical Prescription & Drug Inventory',
+    tagline: 'Local web app for a GP in Dinajpur — searchable drug inventory, prescription writing.',
+    summary:
+      'Custom HTML/CSS/JavaScript/JSON web application built for a General Practitioner in Dinajpur.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'JSON'],
   },
 ];
 

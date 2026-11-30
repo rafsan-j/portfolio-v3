@@ -9,13 +9,13 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #080b0f;
-      --surface: #131720;
+      --surface: #0E0F12;
       --border: #252b37;
-      --text: #EAECEF;
+      --text: #EDE7DA;
       --muted: #8A94A6;
       --accent: #6BD0C2;
       --warm: #F59E0B;
@@ -24,11 +24,11 @@
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
       overflow: hidden; background: var(--bg); color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       font-variant-numeric: tabular-nums;
       user-select: none;
     }
-    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-display { font-family: 'Anton', 'Space Grotesk', sans-serif; letter-spacing: 0.04em; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
     #canvas-wrap { position: fixed; inset: 0; z-index: 1; cursor: grab; }
@@ -50,7 +50,7 @@
     .dock-btn.active { background: var(--accent); color: #080b0f; transform: scale(1.06); }
     .dock-tip {
       position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%) translateY(4px);
-      background: #131720; border: 1px solid #252b37; color: #EAECEF;
+      background: #131720; border: 1px solid #252b37; color: #EDE7DA;
       font-size: 11px; padding: 4px 10px; border-radius: 9999px; white-space: nowrap;
       opacity: 0; pointer-events: none; transition: opacity 0.16s ease, transform 0.16s ease;
     }
@@ -75,7 +75,7 @@
   <div id="canvas-wrap"></div>
 
   <!-- Subtle Cursor Hover Label (Only when hovering a physical interactive prop) -->
-  <div id="hover-pill" class="hidden-pill px-2.5 py-1 rounded-full bg-[#131720]/90 border border-[#252b37] backdrop-blur-md text-[11px] font-medium text-[#EAECEF] flex items-center gap-1.5 shadow-xl">
+  <div id="hover-pill" class="hidden-pill px-2.5 py-1 rounded-full bg-[#131720]/90 border border-[#252b37] backdrop-blur-md text-[11px] font-medium text-[#EDE7DA] flex items-center gap-1.5 shadow-xl">
     <span class="w-1.5 h-1.5 rounded-full bg-[#6BD0C2]"></span>
     <span id="hover-pill-text">Inspect</span>
   </div>
@@ -85,10 +85,10 @@
     <div class="pointer-events-auto flex items-center gap-2">
       <div class="h-10 px-3.5 rounded-full bg-[#131720]/82 border border-[#252b37] backdrop-blur-xl flex items-center gap-2.5">
         <span class="w-2 h-2 rounded-full bg-[#6BD0C2]"></span>
-        <span class="font-display text-sm font-semibold tracking-tight text-[#EAECEF]">Rafsan Jani</span>
+        <span class="font-display text-sm font-semibold tracking-tight text-[#EDE7DA]">Rafsan Jani</span>
         <span id="station-status" class="hidden sm:inline font-mono-code text-[10px] text-[#8A94A6] pl-2 border-l border-[#252b37]">SYLHET STUDIO</span>
       </div>
-      <button id="btn-back-desk" class="tactile hidden h-10 px-3.5 rounded-full bg-[#131720]/88 border border-[#252b37] backdrop-blur-xl items-center gap-1.5 text-xs font-medium text-[#EAECEF] hover:bg-[#1e2430]">
+      <button id="btn-back-desk" class="tactile hidden h-10 px-3.5 rounded-full bg-[#131720]/88 border border-[#252b37] backdrop-blur-xl items-center gap-1.5 text-xs font-medium text-[#EDE7DA] hover:bg-[#1e2430]">
         <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#6BD0C2]"></i>
         <span>Step Back</span>
         <kbd class="hidden sm:inline font-mono-code text-[10px] text-[#8A94A6] bg-[#080b0f] px-1.5 py-0.5 rounded ml-0.5">ESC</kbd>
@@ -96,7 +96,7 @@
     </div>
 
     <div class="pointer-events-auto flex items-center gap-1.5">
-      <button id="btn-weather" title="Cycle Sylhet Window Weather" class="tactile h-10 px-3 rounded-full bg-[#131720]/82 border border-[#252b37] backdrop-blur-xl flex items-center gap-1.5 text-xs text-[#EAECEF] hover:bg-[#1e2430]">
+      <button id="btn-weather" title="Cycle Sylhet Window Weather" class="tactile h-10 px-3 rounded-full bg-[#131720]/82 border border-[#252b37] backdrop-blur-xl flex items-center gap-1.5 text-xs text-[#EDE7DA] hover:bg-[#1e2430]">
         <i data-lucide="cloud-rain" class="w-3.5 h-3.5 text-[#6BD0C2]"></i>
         <span id="weather-label" class="hidden md:inline">Monsoon</span>
       </button>
@@ -106,7 +106,7 @@
       <button id="btn-lamp" title="Toggle Architect Lamp" class="tactile w-10 h-10 rounded-full bg-[#131720]/82 border border-[#252b37] backdrop-blur-xl flex items-center justify-center text-[#F59E0B] hover:bg-[#1e2430]">
         <i data-lucide="lamp-desk" class="w-4 h-4"></i>
       </button>
-      <button id="btn-audio" title="Toggle Rain, Lo-Fi & Foley Audio" class="tactile w-10 h-10 rounded-full bg-[#131720]/82 border border-[#252b37] backdrop-blur-xl flex items-center justify-center text-[#8A94A6] hover:text-[#EAECEF]">
+      <button id="btn-audio" title="Toggle Rain, Lo-Fi & Foley Audio" class="tactile w-10 h-10 rounded-full bg-[#131720]/82 border border-[#252b37] backdrop-blur-xl flex items-center justify-center text-[#8A94A6] hover:text-[#EDE7DA]">
         <i data-lucide="volume-x" class="w-4 h-4"></i>
       </button>
     </div>
@@ -115,12 +115,12 @@
   <!-- Subtle Controls Hint (Overview only) -->
   <div id="overview-hint" class="fixed left-5 bottom-20 z-10 pointer-events-none transition-all duration-400">
     <div class="px-3.5 py-2 rounded-xl bg-[#131720]/76 border border-[#252b37] backdrop-blur-md text-[11px] text-[#8A94A6] max-w-xs leading-relaxed">
-      <span class="text-[#EAECEF] font-medium">Living Studio:</span> Drag or <kbd class="font-mono-code text-[10px] text-[#EAECEF]">WASD</kbd> to explore, scroll to zoom. Every prop is clickable — try the <span class="text-[#EAECEF]">Ultrawide Arcade, light bar, drawer paper, tabletop PC, or BD map</span>.
+      <span class="text-[#EDE7DA] font-medium">Living Studio:</span> Drag or <kbd class="font-mono-code text-[10px] text-[#EDE7DA]">WASD</kbd> to explore, scroll to zoom. Every prop is clickable — try the <span class="text-[#EDE7DA]">Ultrawide Arcade, light bar, drawer paper, tabletop PC, or BD map</span>.
     </div>
   </div>
 
   <!-- Action Feedback Toast -->
-  <div id="action-toast" class="hidden-toast fixed bottom-20 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-[#131720]/92 border border-[#252b37] backdrop-blur-xl text-xs text-[#EAECEF] flex items-center gap-2">
+  <div id="action-toast" class="hidden-toast fixed bottom-20 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-[#131720]/92 border border-[#252b37] backdrop-blur-xl text-xs text-[#EDE7DA] flex items-center gap-2">
     <span class="w-1.5 h-1.5 rounded-full bg-[#6BD0C2]"></span>
     <span id="toast-text">Ready</span>
   </div>
@@ -1258,7 +1258,7 @@
               }
             } else {
               playFoley(420, 0.04, 0.035, 'square');
-              spawnArcadeSparks(cx, cy, '#EAECEF', 5);
+              spawnArcadeSparks(cx, cy, '#EDE7DA', 5);
             }
             break;
           }
@@ -1303,14 +1303,14 @@
       const accent = app.pcOverclock ? '#F43F5E' : BIAS_THEMES[app.biasIdx].hex;
 
       const bg = ctx.createLinearGradient(0, 0, 1280, 540);
-      bg.addColorStop(0, '#0B0E11'); bg.addColorStop(1, '#121822');
+      bg.addColorStop(0, '#050608'); bg.addColorStop(1, '#0E0F12');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, 1280, 540);
 
       // Top bar
       ctx.fillStyle = '#151921'; ctx.fillRect(0, 0, 1280, 46);
       ctx.fillStyle = '#232934'; ctx.fillRect(0, 45, 1280, 1);
       ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(26, 23, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#EAECEF'; ctx.font = '600 15px "Space Grotesk", sans-serif';
+      ctx.fillStyle = '#EDE7DA'; ctx.font = '600 15px "Space Grotesk", sans-serif';
       ctx.fillText('Rafsan Studio OS', 42, 28);
 
       const tabs = [
@@ -1324,8 +1324,8 @@
         const act = app.uwTab === tb.id, hov = app.uwHoverId === 'uw-' + tb.id;
         roundedRect(ctx, x, y, w, h, 15);
         ctx.fillStyle = act ? accent : hov ? '#2b3342' : '#1e2430'; ctx.fill();
-        ctx.fillStyle = act ? '#0B0E11' : '#EAECEF';
-        ctx.font = '600 13px "Inter", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = act ? '#050608' : '#EDE7DA';
+        ctx.font = '600 13px "Manrope", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(tb.label, x + w / 2, y + 20); ctx.textAlign = 'left';
         hb.push({ id: 'uw-' + tb.id, x, y, w, h, action: () => { app.uwTab = tb.id; playFoley(620); } });
       });
@@ -1341,11 +1341,11 @@
 
         ctx.fillStyle = accent; ctx.font = '600 13px "JetBrains Mono", monospace';
         ctx.fillText('ENGINEER · DESIGNER · EDUCATOR', 68, 114);
-        ctx.fillStyle = '#EAECEF'; ctx.font = '700 40px "Space Grotesk", sans-serif';
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '700 40px "Space Grotesk", sans-serif';
         ctx.fillText('Building software that feels', 68, 168);
         ctx.fillStyle = accent; ctx.fillText('tactile, fast, and alive.', 68, 214);
 
-        ctx.fillStyle = '#9aa4b5'; ctx.font = '400 17px "Inter", sans-serif';
+        ctx.fillStyle = '#9aa4b5'; ctx.font = '400 17px "Manrope", sans-serif';
         wrapText(ctx, 'I am Rafsan Jani — CSE undergrad at SUST (Sylhet), AI & Automation Executive at Waffle Up, and STEM educator at Tworon. I build 60 FPS 3D Android engines, minimalist fintech apps, and programmatic motion graphics.', 68, 260, 670, 27);
 
         const btns = [
@@ -1358,7 +1358,7 @@
           const hov = app.uwHoverId === b.id;
           roundedRect(ctx, b.x, b.y, b.w, b.h, 23);
           ctx.fillStyle = b.pri ? accent : hov ? '#2b3342' : '#232934'; ctx.fill();
-          ctx.fillStyle = b.pri ? '#0B0E11' : '#EAECEF'; ctx.font = '600 14px "Inter", sans-serif';
+          ctx.fillStyle = b.pri ? '#050608' : '#EDE7DA'; ctx.font = '600 14px "Manrope", sans-serif';
           ctx.textAlign = 'center'; ctx.fillText(b.label, b.x + b.w / 2, b.y + 28); ctx.textAlign = 'left';
           hb.push({ id: b.id, x: b.x, y: b.y, w: b.w, h: b.h, action: b.fn });
         });
@@ -1374,8 +1374,8 @@
           roundedRect(ctx, 800, y, 444, 98, 16);
           ctx.fillStyle = '#151921'; ctx.fill(); ctx.strokeStyle = '#232934'; ctx.lineWidth = 2; ctx.stroke();
           ctx.fillStyle = '#8A94A6'; ctx.font = '600 11px "JetBrains Mono", monospace'; ctx.fillText(c.k, 824, y + 28);
-          ctx.fillStyle = '#EAECEF'; ctx.font = '600 20px "Space Grotesk", sans-serif'; ctx.fillText(c.v, 824, y + 56);
-          ctx.fillStyle = accent; ctx.font = '400 13px "Inter", sans-serif'; ctx.fillText(c.sub, 824, y + 78);
+          ctx.fillStyle = '#EDE7DA'; ctx.font = '600 20px "Space Grotesk", sans-serif'; ctx.fillText(c.v, 824, y + 56);
+          ctx.fillStyle = accent; ctx.font = '400 13px "Manrope", sans-serif'; ctx.fillText(c.sub, 824, y + 78);
         });
       } else if (app.uwTab === 'terminal') {
         roundedRect(ctx, 36, 72, 1208, 434, 18);
@@ -1407,7 +1407,7 @@
           const hov = app.uwHoverId === 'c-' + cmd;
           roundedRect(ctx, x, y, w, h, 19);
           ctx.fillStyle = hov ? accent : '#1b2230'; ctx.fill();
-          ctx.fillStyle = hov ? '#0B0E11' : '#EAECEF'; ctx.font = '600 13px "JetBrains Mono", monospace';
+          ctx.fillStyle = hov ? '#050608' : '#EDE7DA'; ctx.font = '600 13px "JetBrains Mono", monospace';
           ctx.textAlign = 'center'; ctx.fillText('$ ' + cmd, x + w / 2, y + 24); ctx.textAlign = 'left';
           hb.push({ id: 'c-' + cmd, x, y, w, h, action: () => { runTerminalCmd(cmd); playFoley(700); } });
         });
@@ -1425,7 +1425,7 @@
         for (let gy = B.y; gy <= B.y + B.h; gy += 48) { ctx.beginPath(); ctx.moveTo(B.x, gy); ctx.lineTo(B.x + B.w, gy); ctx.stroke(); }
 
         // Arcade HUD Bar
-        ctx.fillStyle = '#EAECEF'; ctx.font = '700 15px "Space Grotesk", sans-serif';
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '700 15px "Space Grotesk", sans-serif';
         ctx.fillText('BEAMLINE BREAKER', 58, 90);
         ctx.fillStyle = '#8A94A6'; ctx.font = '600 13px "JetBrains Mono", monospace';
         ctx.fillText(`SECTOR ${arcade.wave + 1}/3   SCORE ${String(arcade.score).padStart(5, '0')}   BEST ${String(arcade.best).padStart(5, '0')}`, 250, 90);
@@ -1444,7 +1444,7 @@
         const rHov = app.uwHoverId === 'arc-rst';
         roundedRect(ctx, 1132, 70, 92, 28, 14);
         ctx.fillStyle = rHov ? accent : '#1e2430'; ctx.fill();
-        ctx.fillStyle = rHov ? '#0B0E11' : '#EAECEF'; ctx.font = '600 12px "Inter", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = rHov ? '#050608' : '#EDE7DA'; ctx.font = '600 12px "Manrope", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('Restart', 1178, 88); ctx.textAlign = 'left';
         hb.push({ id: 'arc-rst', x: 1132, y: 70, w: 92, h: 28, action: () => { startNewArcadeGame(); playFoley(600); } });
 
@@ -1452,7 +1452,7 @@
         for (const br of arcade.bricks) {
           if (!br.alive) continue;
           roundedRect(ctx, br.x, br.y, br.w, br.h, 6);
-          ctx.fillStyle = br.hp > 1 ? '#EAECEF' : br.color;
+          ctx.fillStyle = br.hp > 1 ? '#EDE7DA' : br.color;
           ctx.globalAlpha = br.hp > 1 ? 0.92 : 0.85; ctx.fill(); ctx.globalAlpha = 1;
           ctx.strokeStyle = '#090c11'; ctx.lineWidth = 1.5; ctx.stroke();
         }
@@ -1473,7 +1473,7 @@
         const paddleY = B.y + B.h - 24;
         roundedRect(ctx, arcade.paddleX - arcade.paddleW / 2, paddleY - 7, arcade.paddleW, 14, 7);
         ctx.fillStyle = arcade.ionTimer > 0 ? '#F59E0B' : accent; ctx.fill();
-        ctx.fillStyle = '#EAECEF'; ctx.fillRect(arcade.paddleX - 24, paddleY - 3, 48, 6);
+        ctx.fillStyle = '#EDE7DA'; ctx.fillRect(arcade.paddleX - 24, paddleY - 3, 48, 6);
 
         // Balls & trails
         for (const b of arcade.balls) {
@@ -1501,10 +1501,10 @@
         if (arcade.mode !== 'playing') {
           roundedRect(ctx, 410, 250, 460, 124, 18);
           ctx.fillStyle = 'rgba(13,17,23,0.92)'; ctx.fill(); ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.stroke();
-          ctx.fillStyle = '#EAECEF'; ctx.font = '700 24px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#EDE7DA'; ctx.font = '700 24px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
           const title = arcade.mode === 'over' ? 'BEAM LOST — TRY AGAIN' : arcade.mode === 'won' ? 'ALL 3 SECTORS CLEARED!' : 'CLICK SCREEN OR PRESS SPACE';
           ctx.fillText(title, 640, 298);
-          ctx.fillStyle = '#8A94A6'; ctx.font = '500 14px "Inter", sans-serif';
+          ctx.fillStyle = '#8A94A6'; ctx.font = '500 14px "Manrope", sans-serif';
           ctx.fillText('Steer paddle with Mouse on Glass or A / D / Arrow Keys', 640, 330);
           ctx.fillStyle = accent; ctx.font = '600 13px "JetBrains Mono", monospace';
           ctx.fillText('POWERUPS: X3 SPLIT · MAG WIDE · ION PIERCE · LSR PULSE', 640, 356);
@@ -1516,7 +1516,7 @@
         roundedRect(ctx, 36, 72, 1208, 434, 18);
         ctx.fillStyle = '#151921'; ctx.fill(); ctx.strokeStyle = '#232934'; ctx.lineWidth = 2; ctx.stroke();
 
-        ctx.fillStyle = '#EAECEF'; ctx.font = '700 28px "Space Grotesk", sans-serif';
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '700 28px "Space Grotesk", sans-serif';
         ctx.fillText('RAFSAN JANI — CURRICULUM VITAE', 68, 120);
         ctx.fillStyle = accent; ctx.font = '500 14px "JetBrains Mono", monospace';
         ctx.fillText('rafsan2972jani@gmail.com  ·  github.com/rafsan-j  ·  linkedin.com/in/rafsan-jani72', 68, 148);
@@ -1525,12 +1525,12 @@
 
         ctx.fillStyle = '#8A94A6'; ctx.font = '600 13px "JetBrains Mono", monospace';
         ctx.fillText('EXPERIENCE & EDUCATION', 68, 204);
-        ctx.fillStyle = '#EAECEF'; ctx.font = '500 16px "Inter", sans-serif';
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '500 16px "Manrope", sans-serif';
         wrapText(ctx, '• AI & Automation Executive @ Waffle Up (2025–Present) — Agentic workflows, inventory & SOPs.\n• STEM & Programming Instructor @ Tworon (2025–Present) — Programming, Math & Manim DSP.\n• B.Sc. (Engg.) in CSE @ SUST, Sylhet (Batch CSE-25).\n• Rajshahi Cadet College (2020–2025) — College Prefect (297 cadets), 17th National Merit HSC.', 68, 236, 680, 30);
 
         ctx.fillStyle = '#8A94A6'; ctx.font = '600 13px "JetBrains Mono", monospace';
         ctx.fillText('CORE SHIPPED SYSTEMS', 800, 204);
-        ctx.fillStyle = '#EAECEF'; ctx.font = '500 16px "Inter", sans-serif';
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '500 16px "Manrope", sans-serif';
         wrapText(ctx, '• Kairyn v5.1 — 60 FPS 3D Android OS\n• OttoBudget — Tactile Fintech Android\n• Vellum — Remotion + DSP Pipeline\n• AgriBase — Bronze Medal IWC (50k+)\n• CERN Beamline — Muon Time Dilation', 800, 236, 420, 30);
       }
 
@@ -1591,7 +1591,7 @@
     function drawVerticalIDE() {
       const ctx = vertCtx; const hb = [];
       const proj = PROJECTS[app.projIdx];
-      ctx.fillStyle = '#0B0E11'; ctx.fillRect(0, 0, 640, 1120);
+      ctx.fillStyle = '#050608'; ctx.fillRect(0, 0, 640, 1120);
       ctx.fillStyle = '#151921'; ctx.fillRect(0, 0, 640, 64);
       ctx.fillStyle = proj.accent; ctx.font = '600 18px "JetBrains Mono", monospace';
       ctx.fillText('PROJECTS IDE // CLICK ON GLASS', 28, 40);
@@ -1603,13 +1603,13 @@
         roundedRect(ctx, x, y, w, h, 12);
         ctx.fillStyle = act ? p.accent : hov ? '#262d3b' : '#151921'; ctx.fill();
         ctx.strokeStyle = act ? p.accent : '#232934'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = act ? '#0B0E11' : '#EAECEF'; ctx.font = '600 15px "Inter", sans-serif';
+        ctx.fillStyle = act ? '#050608' : '#EDE7DA'; ctx.font = '600 15px "Manrope", sans-serif';
         ctx.textAlign = 'center'; ctx.fillText(p.name, x + w / 2, y + 27); ctx.textAlign = 'left';
         hb.push({ id: 'p-' + idx, x, y, w, h, action: () => { app.projIdx = idx; app.vertDirty = true; playFoley(580); } });
       });
 
       ctx.fillStyle = proj.accent; ctx.font = '600 15px "JetBrains Mono", monospace'; ctx.fillText(proj.tag.toUpperCase(), 28, 240);
-      ctx.fillStyle = '#EAECEF'; ctx.font = '700 36px "Space Grotesk", sans-serif'; ctx.fillText(proj.name, 28, 286);
+      ctx.fillStyle = '#EDE7DA'; ctx.font = '700 36px "Space Grotesk", sans-serif'; ctx.fillText(proj.name, 28, 286);
 
       ['overview', 'code', 'specs'].forEach((st, i) => {
         const x = 28 + i * 198, y = 314, w = 186, h = 42;
@@ -1617,7 +1617,7 @@
         roundedRect(ctx, x, y, w, h, 21);
         ctx.fillStyle = act ? '#232934' : hov ? '#1c222e' : '#12161e'; ctx.fill();
         ctx.strokeStyle = act ? proj.accent : '#232934'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = act ? proj.accent : '#8A94A6'; ctx.font = '600 14px "Inter", sans-serif';
+        ctx.fillStyle = act ? proj.accent : '#8A94A6'; ctx.font = '600 14px "Manrope", sans-serif';
         ctx.textAlign = 'center'; ctx.fillText(st.toUpperCase(), x + w / 2, y + 26); ctx.textAlign = 'left';
         hb.push({ id: 's-' + st, x, y, w, h, action: () => { app.projTab = st; app.vertDirty = true; playFoley(640); } });
       });
@@ -1626,7 +1626,7 @@
       ctx.fillStyle = '#151921'; ctx.fill(); ctx.strokeStyle = '#232934'; ctx.lineWidth = 2; ctx.stroke();
 
       if (app.projTab === 'overview') {
-        ctx.fillStyle = '#EAECEF'; ctx.font = '400 22px "Inter", sans-serif';
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '400 22px "Manrope", sans-serif';
         wrapText(ctx, proj.summary, 56, 436, 528, 34);
         ctx.fillStyle = '#8A94A6'; ctx.font = '600 14px "JetBrains Mono", monospace'; ctx.fillText('SNIPPET PREVIEW', 56, 660);
         proj.code.slice(0, 6).forEach((ln, i) => {
@@ -1636,14 +1636,14 @@
       } else if (app.projTab === 'code') {
         proj.code.forEach((ln, i) => {
           ctx.fillStyle = '#475569'; ctx.font = '16px "JetBrains Mono", monospace'; ctx.fillText(String(i + 1).padStart(2, '0'), 56, 444 + i * 38);
-          ctx.fillStyle = ln.startsWith('//') || ln.startsWith('#') ? proj.accent : '#EAECEF'; ctx.fillText(ln, 96, 444 + i * 38);
+          ctx.fillStyle = ln.startsWith('//') || ln.startsWith('#') ? proj.accent : '#EDE7DA'; ctx.fillText(ln, 96, 444 + i * 38);
         });
       } else {
         proj.stack.forEach((s, i) => {
           const y = 428 + i * 76;
-          roundedRect(ctx, 56, y, 528, 56, 12); ctx.fillStyle = '#0B0E11'; ctx.fill(); ctx.strokeStyle = '#232934'; ctx.stroke();
+          roundedRect(ctx, 56, y, 528, 56, 12); ctx.fillStyle = '#050608'; ctx.fill(); ctx.strokeStyle = '#232934'; ctx.stroke();
           ctx.fillStyle = proj.accent; ctx.beginPath(); ctx.arc(82, y + 28, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#EAECEF'; ctx.font = '600 19px "Inter", sans-serif'; ctx.fillText(s, 104, y + 34);
+          ctx.fillStyle = '#EDE7DA'; ctx.font = '600 19px "Manrope", sans-serif'; ctx.fillText(s, 104, y + 34);
         });
       }
       hitboxes.vertical = hb;
@@ -1672,7 +1672,7 @@
       const g = ctx.createLinearGradient(0, 0, 640, 460); g.addColorStop(0, '#0d121a'); g.addColorStop(1, '#151d2a');
       ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 460);
 
-      ctx.fillStyle = '#EAECEF'; ctx.font = '600 13px "Inter", sans-serif'; ctx.fillText('16:51', 24, 26);
+      ctx.fillStyle = '#EDE7DA'; ctx.font = '600 13px "Manrope", sans-serif'; ctx.fillText('16:51', 24, 26);
       ctx.textAlign = 'right'; ctx.fillStyle = '#8A94A6';
       ctx.fillText(app.musicPlaying ? 'LO-FI PLAYING · 100%' : 'SYLHET 5G · 100%', 616, 26); ctx.textAlign = 'left';
 
@@ -1693,19 +1693,19 @@
           ctx.fillStyle = hov ? '#232b3a' : '#151a24'; ctx.fill();
           ctx.strokeStyle = hov ? a.col : '#252c3a'; ctx.lineWidth = 2; ctx.stroke();
           roundedRect(ctx, x + 20, y + 20, 52, 52, 14); ctx.fillStyle = a.col; ctx.fill();
-          ctx.fillStyle = '#0B0E11'; ctx.font = '700 22px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#050608'; ctx.font = '700 22px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
           ctx.fillText(a.icon, x + 46, y + 54); ctx.textAlign = 'left';
-          ctx.fillStyle = '#EAECEF'; ctx.font = '600 20px "Space Grotesk", sans-serif'; ctx.fillText(a.name, x + 88, y + 48);
-          ctx.fillStyle = '#8A94A6'; ctx.font = '400 14px "Inter", sans-serif'; ctx.fillText(a.sub, x + 88, y + 72);
+          ctx.fillStyle = '#EDE7DA'; ctx.font = '600 20px "Space Grotesk", sans-serif'; ctx.fillText(a.name, x + 88, y + 48);
+          ctx.fillStyle = '#8A94A6'; ctx.font = '400 14px "Manrope", sans-serif'; ctx.fillText(a.sub, x + 88, y + 72);
           ctx.fillStyle = a.col; ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.fillText('TAP TO OPEN ->', x + 20, y + 114);
           hb.push({ id: 'a-' + a.id, x, y, w, h, action: () => { app.ipadApp = a.id; playFoley(660); } });
         });
       } else if (app.ipadApp === 'feed') {
-        ctx.fillStyle = '#EAECEF'; ctx.font = '700 20px "Space Grotesk", sans-serif'; ctx.fillText('@rafsan.j · Live Feed', 28, 64);
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '700 20px "Space Grotesk", sans-serif'; ctx.fillText('@rafsan.j · Live Feed', 28, 64);
         [{ id: 'up', x: 514, d: -1, lbl: '▲' }, { id: 'dn', x: 566, d: 1, lbl: '▼' }].forEach(b => {
           roundedRect(ctx, b.x, 42, 44, 32, 10);
           ctx.fillStyle = app.ipadHoverId === b.id ? '#6BD0C2' : '#232934'; ctx.fill();
-          ctx.fillStyle = app.ipadHoverId === b.id ? '#0B0E11' : '#EAECEF';
+          ctx.fillStyle = app.ipadHoverId === b.id ? '#050608' : '#EDE7DA';
           ctx.font = '700 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(b.lbl, b.x + 22, 63); ctx.textAlign = 'left';
           hb.push({ id: b.id, x: b.x, y: 42, w: 44, h: 32, action: () => { app.ipadFeedOffset = Math.max(0, Math.min(SOCIAL_POSTS.length - 2, app.ipadFeedOffset + b.d)); playFoley(520); } });
         });
@@ -1713,10 +1713,10 @@
           const y = 90 + idx * 150;
           roundedRect(ctx, 28, y, 584, 134, 16); ctx.fillStyle = '#151921'; ctx.fill(); ctx.strokeStyle = '#252B36'; ctx.lineWidth = 2; ctx.stroke();
           ctx.fillStyle = '#6BD0C2'; ctx.font = '600 13px "JetBrains Mono", monospace'; ctx.fillText(`${p.loc} · ${p.time} ago`, 48, y + 30);
-          ctx.fillStyle = '#EAECEF'; ctx.font = '400 17px "Inter", sans-serif'; wrapText(ctx, p.text, 48, y + 58, 540, 24);
+          ctx.fillStyle = '#EDE7DA'; ctx.font = '400 17px "Manrope", sans-serif'; wrapText(ctx, p.text, 48, y + 58, 540, 24);
           roundedRect(ctx, 48, y + 92, 110, 30, 15);
           ctx.fillStyle = p.liked ? 'rgba(244,63,94,0.22)' : '#232934'; ctx.fill();
-          ctx.fillStyle = p.liked ? '#F43F5E' : '#EAECEF'; ctx.font = '600 13px "Inter", sans-serif';
+          ctx.fillStyle = p.liked ? '#F43F5E' : '#EDE7DA'; ctx.font = '600 13px "Manrope", sans-serif';
           ctx.fillText(`${p.liked ? '♥' : '♡'}  ${p.likes}`, 64, y + 112);
           hb.push({ id: 'lk-' + p.id, x: 48, y: y + 92, w: 110, h: 30, action: () => { p.liked = !p.liked; p.likes += p.liked ? 1 : -1; playFoley(p.liked ? 780 : 420); } });
         });
@@ -1733,19 +1733,19 @@
         ctx.stroke();
         ctx.fillStyle = col; ctx.font = '600 13px "JetBrains Mono", monospace'; ctx.fillText('KAIRYN v5.1 // 3D LORENZ ATTRACTOR', 48, 76);
         roundedRect(ctx, 420, 334, 172, 36, 18); ctx.fillStyle = col; ctx.fill();
-        ctx.fillStyle = '#0B0E11'; ctx.font = '600 13px "Inter", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#050608'; ctx.font = '600 13px "Manrope", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('Switch Palette', 506, 357); ctx.textAlign = 'left';
         hb.push({ id: 'pal', x: 420, y: 334, w: 172, h: 36, action: () => { app.ipadPalette = (app.ipadPalette + 1) % PALETTES.length; playFoley(680); } });
       } else if (app.ipadApp === 'music') {
         roundedRect(ctx, 28, 52, 584, 336, 18); ctx.fillStyle = '#151921'; ctx.fill(); ctx.strokeStyle = '#252B36'; ctx.stroke();
         ctx.fillStyle = '#F59E0B'; ctx.font = '600 13px "JetBrains Mono", monospace'; ctx.fillText('STUDIO SPEAKERS + RAIN MIXER', 54, 92);
-        ctx.fillStyle = '#EAECEF'; ctx.font = '700 26px "Space Grotesk", sans-serif'; ctx.fillText('Sylhet Rain & Felt Piano', 54, 132);
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '700 26px "Space Grotesk", sans-serif'; ctx.fillText('Sylhet Rain & Felt Piano', 54, 132);
         for (let b = 0; b < 22; b++) {
           const h = app.musicPlaying ? 16 + Math.abs(Math.sin(t * 4.5 + b * 0.6)) * 68 : 10;
           ctx.fillStyle = app.musicPlaying ? '#6BD0C2' : '#232934'; ctx.fillRect(54 + b * 24, 276 - h, 14, h);
         }
         roundedRect(ctx, 54, 308, 210, 46, 23); ctx.fillStyle = '#6BD0C2'; ctx.fill();
-        ctx.fillStyle = '#0B0E11'; ctx.font = '700 15px "Inter", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#050608'; ctx.font = '700 15px "Manrope", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(app.musicPlaying ? 'Pause Studio Synth' : 'Play Lo-Fi Synth', 159, 337); ctx.textAlign = 'left';
         hb.push({ id: 'mplay', x: 54, y: 308, w: 210, h: 46, action: () => {
           app.musicPlaying = !app.musicPlaying;
@@ -1755,15 +1755,15 @@
       } else {
         roundedRect(ctx, 28, 52, 584, 336, 18); ctx.fillStyle = '#151921'; ctx.fill(); ctx.strokeStyle = '#252B36'; ctx.stroke();
         ctx.fillStyle = '#A78BFA'; ctx.font = '600 13px "JetBrains Mono", monospace'; ctx.fillText('DIRECT TRANSMISSION', 54, 92);
-        ctx.fillStyle = '#EAECEF'; ctx.font = '700 26px "Space Grotesk", sans-serif'; ctx.fillText('Let’s build something sharp.', 54, 134);
-        ctx.fillStyle = '#cbd5e1'; ctx.font = '400 17px "Inter", sans-serif';
+        ctx.fillStyle = '#EDE7DA'; ctx.font = '700 26px "Space Grotesk", sans-serif'; ctx.fillText('Let’s build something sharp.', 54, 134);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '400 17px "Manrope", sans-serif';
         wrapText(ctx, 'Email: rafsan2972jani@gmail.com\nGitHub: github.com/rafsan-j\nLinkedIn: linkedin.com/in/rafsan-jani72\nBased in Sylhet & Dinajpur, Bangladesh.', 54, 182, 530, 34);
       }
 
       if (app.ipadApp !== 'home') {
         roundedRect(ctx, 220, 404, 200, 36, 18);
         ctx.fillStyle = app.ipadHoverId === 'ihome' ? '#6BD0C2' : '#232934'; ctx.fill();
-        ctx.fillStyle = app.ipadHoverId === 'ihome' ? '#0B0E11' : '#EAECEF'; ctx.font = '600 13px "Inter", sans-serif';
+        ctx.fillStyle = app.ipadHoverId === 'ihome' ? '#050608' : '#EDE7DA'; ctx.font = '600 13px "Manrope", sans-serif';
         ctx.textAlign = 'center'; ctx.fillText('← iPad Home', 320, 427); ctx.textAlign = 'left';
         hb.push({ id: 'ihome', x: 220, y: 404, w: 200, h: 36, action: () => { app.ipadApp = 'home'; playFoley(460); } });
       }
@@ -2983,7 +2983,7 @@ function createInkwellBook(deps) {
 
     function drawWallMap() {
       const ctx = mapCtx; const hb = [];
-      ctx.fillStyle = '#0B0E11'; ctx.fillRect(0, 0, 760, 560);
+      ctx.fillStyle = '#050608'; ctx.fillRect(0, 0, 760, 560);
 
       // Subtle architectural coordinate grid
       ctx.strokeStyle = 'rgba(107,208,194,0.08)'; ctx.lineWidth = 1;
@@ -3030,7 +3030,7 @@ function createInkwellBook(deps) {
         }
         ctx.fillStyle = act ? '#F59E0B' : col;
         ctx.beginPath(); ctx.arc(pt.x, pt.y, act ? 7 : 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = act ? '#EAECEF' : '#9aa4b5'; ctx.font = (act ? '700' : '600') + ' 13px "Space Grotesk", sans-serif';
+        ctx.fillStyle = act ? '#EDE7DA' : '#9aa4b5'; ctx.font = (act ? '700' : '600') + ' 13px "Space Grotesk", sans-serif';
         ctx.fillText(p.name, pt.x + 11, pt.y + 4);
         hb.push({ id: 'mp-' + idx, x: pt.x - 16, y: pt.y - 16, w: 94, h: 32, action: () => { app.mapPinIdx = idx; app.mapDirty = true; playChime(640, 820, 0.06); } });
       });
@@ -3041,12 +3041,12 @@ function createInkwellBook(deps) {
 
       ctx.fillStyle = '#6BD0C2'; ctx.font = '600 11px "JetBrains Mono", monospace';
       ctx.fillText('BANGLADESH · 64 DISTRICTS', 456, 58);
-      ctx.fillStyle = '#EAECEF'; ctx.font = '700 22px "Space Grotesk", sans-serif';
+      ctx.fillStyle = '#EDE7DA'; ctx.font = '700 22px "Space Grotesk", sans-serif';
       ctx.fillText('Footprint & Atlas', 456, 86);
 
       // Legend
       ctx.fillStyle = '#6BD0C2'; ctx.beginPath(); ctx.arc(462, 110, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#8A94A6'; ctx.font = '500 12px "Inter", sans-serif'; ctx.fillText('Visited (5)', 474, 114);
+      ctx.fillStyle = '#8A94A6'; ctx.font = '500 12px "Manrope", sans-serif'; ctx.fillText('Visited (5)', 474, 114);
       ctx.fillStyle = '#38BDF8'; ctx.beginPath(); ctx.arc(568, 110, 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#8A94A6'; ctx.fillText('Wishlist (2)', 580, 114);
 
@@ -3057,11 +3057,11 @@ function createInkwellBook(deps) {
 
       ctx.fillStyle = '#F59E0B'; ctx.font = '600 11px "JetBrains Mono", monospace';
       ctx.fillText(`${cur.date.toUpperCase()} · ${cur.visited ? 'VISITED' : 'WISHLIST'}`, 470, 160);
-      ctx.fillStyle = '#EAECEF'; ctx.font = '700 20px "Space Grotesk", sans-serif';
+      ctx.fillStyle = '#EDE7DA'; ctx.font = '700 20px "Space Grotesk", sans-serif';
       ctx.fillText(cur.name, 470, 186);
-      ctx.fillStyle = '#6BD0C2'; ctx.font = '600 12px "Inter", sans-serif';
+      ctx.fillStyle = '#6BD0C2'; ctx.font = '600 12px "Manrope", sans-serif';
       ctx.fillText(cur.role, 470, 206);
-      ctx.fillStyle = '#9aa4b5'; ctx.font = '400 12.5px "Inter", sans-serif';
+      ctx.fillStyle = '#9aa4b5'; ctx.font = '400 12.5px "Manrope", sans-serif';
       wrapText(ctx, cur.story, 470, 230, 232, 18);
 
       // Quick clickable city pills
@@ -3073,7 +3073,7 @@ function createInkwellBook(deps) {
         const act = app.mapPinIdx === idx, hov = app.mapHoverId === 'mb-' + idx;
         roundedRect(ctx, bx, by, bw, bh, 10);
         ctx.fillStyle = act ? '#6BD0C2' : hov ? '#262e3d' : '#1b212d'; ctx.fill();
-        ctx.fillStyle = act ? '#0B0E11' : '#EAECEF'; ctx.font = '600 12px "Inter", sans-serif';
+        ctx.fillStyle = act ? '#050608' : '#EDE7DA'; ctx.font = '600 12px "Manrope", sans-serif';
         ctx.fillText(p.name, bx + 12, by + 21);
         hb.push({ id: 'mb-' + idx, x: bx, y: by, w: bw, h: bh, action: () => { app.mapPinIdx = idx; app.mapDirty = true; playFoley(640); } });
       });
@@ -3295,7 +3295,7 @@ function createInkwellBook(deps) {
 
     const steamN = 22, steamPos = new Float32Array(steamN * 3), steamSeeds = Array.from({ length: steamN }, () => Math.random());
     const steamGeo = new THREE.BufferGeometry(); steamGeo.setAttribute('position', new THREE.BufferAttribute(steamPos, 3));
-    scene.add(new THREE.Points(steamGeo, new THREE.PointsMaterial({ color: '#EAECEF', size: 0.026, transparent: true, opacity: 0.24 })));
+    scene.add(new THREE.Points(steamGeo, new THREE.PointsMaterial({ color: '#EDE7DA', size: 0.026, transparent: true, opacity: 0.24 })));
 
     // 75% Mechanical Keyboard (78 Sculpted Instanced Keycaps + Accent ESC/ENTER + Coiled Aviator USB-C Cable)
     const kbGroup = new THREE.Group(); kbGroup.position.set(-0.04, 0.80, 0.26); kbGroup.rotation.x = 0.06;
